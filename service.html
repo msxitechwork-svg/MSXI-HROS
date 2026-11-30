@@ -4405,16 +4405,16 @@ html.logo-off .jx-nav-brand span{padding-left:0;border-left:0;font-size:14px;col
 .as-secs a b{display:grid;place-items:center;min-width:34px;height:26px;padding:0 8px;border-radius:999px;background:#151515;color:#fff;font-size:12.5px;font-variant-numeric:tabular-nums}
 .as-secs a:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.12);border-color:#151515}
 /* ── objective / benefit cards ── */
-#jxView .meta-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;border:0!important;padding:0!important;margin:20px 0!important}
-#jxView .meta-row .meta-item{background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:18px;padding:20px 22px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
-#jxView .meta-row[data-solo] .meta-item{background:#151515;color:#fff;border-color:#151515;grid-column:1/-1}
-#jxView .meta-row[data-solo] .meta-item,#jxView .meta-row[data-solo] .meta-item li,#jxView .meta-row[data-solo] .meta-item .eyebrow span{color:#fff!important}
-#jxView .meta-row .eyebrow{display:flex!important;align-items:center;gap:12px;margin:0 0 6px}
-#jxView .meta-row .as-ico{flex:none;width:42px;height:42px;padding:9px;border-radius:12px;background:#151515;color:#fff;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#jxView .meta-row[data-solo] svg.as-ico{background:#fff!important;color:#151515!important;stroke:#151515!important}
-#jxView .meta-row .list-clean li{position:relative;padding-left:26px}
-#jxView .meta-row .list-clean li::before{content:""!important;position:absolute!important;left:2px!important;top:.6em!important;width:11px!important;height:6px!important;border-left:2.5px solid #151515!important;border-bottom:2.5px solid #151515!important;transform:rotate(-45deg)!important;background:none!important;border-radius:0!important;opacity:1!important}
-#jxView .meta-row[data-solo] .list-clean li::before{border-color:#fff!important}
+#jxView .meta-row:not([data-sales]){display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;border:0!important;padding:0!important;margin:20px 0!important}
+#jxView .meta-row:not([data-sales]) .meta-item{background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:18px;padding:20px 22px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+#jxView .meta-row:not([data-sales])[data-solo] .meta-item{background:#151515;color:#fff;border-color:#151515;grid-column:1/-1}
+#jxView .meta-row:not([data-sales])[data-solo] .meta-item,#jxView .meta-row:not([data-sales])[data-solo] .meta-item li,#jxView .meta-row:not([data-sales])[data-solo] .meta-item .eyebrow span{color:#fff!important}
+#jxView .meta-row:not([data-sales]) .eyebrow{display:flex!important;align-items:center;gap:12px;margin:0 0 6px}
+#jxView .meta-row:not([data-sales]) .as-ico{flex:none;width:42px;height:42px;padding:9px;border-radius:12px;background:#151515;color:#fff;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#jxView .meta-row:not([data-sales])[data-solo] svg.as-ico{background:#fff!important;color:#151515!important;stroke:#151515!important}
+#jxView .meta-row:not([data-sales]) .list-clean li{position:relative;padding-left:26px}
+#jxView .meta-row:not([data-sales]) .list-clean li::before{content:""!important;position:absolute!important;left:2px!important;top:.6em!important;width:11px!important;height:6px!important;border-left:2.5px solid #151515!important;border-bottom:2.5px solid #151515!important;transform:rotate(-45deg)!important;background:none!important;border-radius:0!important;opacity:1!important}
+#jxView .meta-row:not([data-sales])[data-solo] .list-clean li::before{border-color:#fff!important}
 /* ── fixes ── */
 .jx-chapter .fx-chev-n{flex:0 0 26px!important;min-width:26px;aspect-ratio:1/1}
 /* IJP: 4th card spans the row instead of sitting alone */
@@ -4714,7 +4714,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 <h4 class="item-title">3.1.3 Publish the vacancy</h4>
 <h5 class="item-title v7-h5">Internal sourcing</h5>
 <p>Internal movement covers promotion, job rotation and transfer between outlets of the same dealership. The HR Manager must explore the following routes before external sourcing:</p>
-<div class="table-wrap"><table><thead><tr><th><strong>Source</strong></th><th><strong>Cost</strong></th><th><strong>Speed of hiring</strong></th><th><strong>Candidate quality</strong></th><th><strong>Suitable for roles</strong></th></tr></thead><tbody><tr><td>Internal job posting (IJP)</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="1"><i></i><i></i><i></i></span>Low</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>Fast</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>High</td><td>All roles</td></tr><tr><td>Promotion</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="1"><i></i><i></i><i></i></span>Low</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Medium</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>High</td><td>All roles</td></tr><tr><td>Job rotation</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="1"><i></i><i></i><i></i></span>Low</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>Fast</td><td>Variable</td><td>All roles</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Source</strong></th><th><strong>Cost</strong></th><th><strong>Speed of hiring</strong></th><th><strong>Candidate quality</strong></th><th><strong>Suitable for roles</strong></th></tr></thead><tbody><tr><td>Internal job posting (IJP)</td><td>Low</td><td>Fast</td><td>High</td><td>All roles</td></tr><tr><td>Promotion</td><td>Low</td><td>Medium</td><td>High</td><td>All roles</td></tr><tr><td>Job rotation</td><td>Low</td><td>Fast</td><td>Variable</td><td>All roles</td></tr></tbody></table></div>
 <div class="as-ijp-container reveal">
   <div class="as-ijp-grid">
     <div class="as-ijp-box">
@@ -4765,7 +4765,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 </div>
 <h5 class="item-title v7-h5">External sourcing</h5>
 <p>External sourcing starts only after an Internal Job Posting has been done. HR Manager should use <em>3D. Recruitment ad template</em> to advertise the open positions. Use the following table to select the source(s) for external sourcing:</p>
-<div class="table-wrap"><table><thead><tr><th><strong>Source</strong></th><th><strong>Cost</strong></th><th><strong>Speed of hiring</strong></th><th><strong>Candidate quality</strong></th><th><strong>Suitable for roles</strong></th></tr></thead><tbody><tr><td>Job portals</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>Fast</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td>All roles</td></tr><tr><td>Online forums and professional groups</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="1"><i></i><i></i><i></i></span>Low</td><td>Variable</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td>Manager and above</td></tr><tr><td>Social media</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>High</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>Fast</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td>All roles</td></tr><tr><td>Recruitment consultants</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>High</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>Fast</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>High</td><td>Manager and above</td></tr><tr><td>Newspaper and local classifieds</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="1"><i></i><i></i><i></i></span>Slow</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td>All roles</td></tr><tr><td>Job fairs and walk-in drives</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>Fast</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td>All roles</td></tr><tr><td><strong class="v7-lead">Campus</strong>: degree and management colleges</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="1"><i></i><i></i><i></i></span>Slow</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td>Entry level roles</td></tr><tr><td>Internal employees/prospects database</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="1"><i></i><i></i><i></i></span>Low</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>High</td><td>All roles</td></tr><tr><td>*Referrals</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="1"><i></i><i></i><i></i></span>Low</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="2"><i></i><i></i><i></i></span>Moderate</td><td class="as-m"><span aria-hidden="true" class="as-meter" data-v="3"><i></i><i></i><i></i></span>High</td><td>All roles</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Source</strong></th><th><strong>Cost</strong></th><th><strong>Speed of hiring</strong></th><th><strong>Candidate quality</strong></th><th><strong>Suitable for roles</strong></th></tr></thead><tbody><tr><td>Job portals</td><td>Moderate</td><td>Fast</td><td>Moderate</td><td>All roles</td></tr><tr><td>Online forums and professional groups</td><td>Low</td><td>Variable</td><td>Moderate</td><td>Manager and above</td></tr><tr><td>Social media</td><td>High</td><td>Fast</td><td>Moderate</td><td>All roles</td></tr><tr><td>Recruitment consultants</td><td>High</td><td>Fast</td><td>High</td><td>Manager and above</td></tr><tr><td>Newspaper and local classifieds</td><td>Moderate</td><td>Slow</td><td>Moderate</td><td>All roles</td></tr><tr><td>Job fairs and walk-in drives</td><td>Moderate</td><td>Fast</td><td>Moderate</td><td>All roles</td></tr><tr><td><strong class="v7-lead">Campus</strong>: degree and management colleges</td><td>Moderate</td><td>Slow</td><td>Moderate</td><td>Entry level roles</td></tr><tr><td>Internal employees/prospects database</td><td>Low</td><td>Moderate</td><td>High</td><td>All roles</td></tr><tr><td>*Referrals</td><td>Low</td><td>Moderate</td><td>High</td><td>All roles</td></tr></tbody></table></div>
 <h5 class="item-title v7-h5">*Employee referral programme</h5>
 <h6 class="item-title v7-h6"><span class="v7-mk v7-mk-lower">a<span class="v7-mk-dot">.</span></span> What is the programme</h6>
 <p>Under this programme, existing employees can refer suitable candidates and earn a referral bonus for every successful hire.</p>
@@ -4966,10 +4966,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 </li></ul>
 </li></ul>
 <h4 class="item-title">5.1.3 Welcome the new joiner</h4>
-<ul class="list-clean">
-<li>HR Manager should be available on the joining day or make necessary arrangements in case of unavailability.
-</li><li>Welcome the new joiner with a warm gesture like a flower bouquet or chocolates.
-</li></ul>
+<div class="ig-flow"><div class="ig-tile"><span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2.5 21a7.5 7.5 0 0 1 15 0"/><path d="M16 11.5l2.2 2.2L22 9.8"/></svg></span><p>HR Manager should be available on the joining day or make necessary arrangements in case of unavailability.</p></div><div class="ig-tile"><span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18"/><path d="M12 9v12"/><path d="M12 9c-3-.2-4.8-1.4-4.8-3a2 2 0 0 1 3.8-.9C11.7 6.1 12 9 12 9z"/><path d="M12 9c3-.2 4.8-1.4 4.8-3a2 2 0 0 0-3.8-.9C12.3 6.1 12 9 12 9z"/></svg></span><p>Welcome the new joiner with a warm gesture like a flower bouquet or chocolates.</p></div></div>
 <h4 class="item-title">5.1.4 Arrange necessary assets</h4>
 <ul class="list-clean">
 <li>HR Manager must arrange the following assets upon joining:
@@ -5117,7 +5114,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 <div class="annex-file-item as-annex-item" title="5D. Confirmation Letter"><div class="annex-file-left"><div class="annex-file-icon">📄</div><div class="annex-file-name">5D. Confirmation Letter</div></div></div>
 <h3 class="sub-title subhead" id="ch11" style="margin-top:0">2.2 Employee Exit Management</h3>
 <div class="pull">"Resignation should not turn an employee into an enemy. Every employee deserves a respectful exit."</div>
-<div class="meta-row reveal" data-solo="1" style="margin-top:14px; padding-top:16px;"><div class="meta-item"><span class="eyebrow"><svg class="as-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Purpose</span></span>
+<div data-sales="" class="meta-row reveal" data-solo="1" style="margin-top:14px; padding-top:16px;"><div class="meta-item"><span class="eyebrow">Purpose:</span>
 <ul class="list-clean" style="margin-top:4px;">
 <li>To ensure employee exits are handled professionally and fairly
 </li><li>Apply appropriate insights to improve the overall employee experience
@@ -5160,7 +5157,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 <li>HR Manager must provide acceptance on the resignation email within <span class="v7-key">3 working days</span> using annexure <em><a class="v7-ref" href="#annex-11A">11A</a></em>
 </li><li>Last working day as per the notice period must be mentioned in the email:
 </li></ul>
-<div class="as-ig-done"><div class="as-legend" aria-label="Columns of the source table"><span>Stage</span><span>Notice Period</span></div><div class="as-tiles"><div class="as-tile"><span class="as-t-l">During probation</span><b class="as-t-v"><span class="v7-key">15 days</span></b></div><div class="as-tile"><span class="as-t-l">After confirmation, Customer Facing and Support roles</span><b class="as-t-v"><span class="v7-key">30 days</span></b></div><div class="as-tile"><span class="as-t-l">After confirmation, Leadership roles</span><b class="as-t-v"><span class="v7-key">60 days</span></b></div></div></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Stage</strong></th><th><strong>Notice Period</strong></th></tr></thead><tbody><tr><td>During probation</td><td><span class="v7-key">15 days</span></td></tr><tr><td>After confirmation, Customer Facing and Support roles</td><td><span class="v7-key">30 days</span></td></tr><tr><td>After confirmation, Leadership roles</td><td><span class="v7-key">60 days</span></td></tr></tbody></table></div>
 <ul class="list-clean">
 <li>Notice can be shortened by mutual agreement in writing
 </li><li>Notice can be bought out by the employee or next employer or waived off by the dealership
@@ -5187,15 +5184,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 <h4 class="item-title">11.1.7 Conduct exit interview</h4>
 <p>An exit interview gives an opportunity to share feedback on overall employment experience</p>
 <p>It is to be done by the HR Manager <span class="v7-key">3 days</span> before the last working day around the following lines:</p>
-<ul class="list-clean">
-<li>Reason for leaving
-</li><li>About the role &amp; manager in terms of expectations, support &amp; guidance
-</li><li>About the work environment
-</li><li>About the growth &amp; development
-</li><li>About compensation and benefits
-</li><li>Preference for come back and recommendation to friends &amp; colleagues
-</li><li>Open feedback
-</li></ul>
+<ul class="ix ix-topics"><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="ix-txt">Reason for leaving</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="ix-txt">About the role &amp; manager in terms of expectations, support &amp; guidance</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M12 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg></span><span class="ix-txt">About the work environment</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span><span class="ix-txt">About the growth &amp; development</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3a5 5 0 0 0 0-10"/></svg></span><span class="ix-txt">About compensation and benefits</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></span><span class="ix-txt">Preference for come back and recommendation to friends &amp; colleagues</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7 8h10"/><path d="M7 12h6"/></svg></span><span class="ix-txt">Open feedback</span></li></ul>
 <p>Use annexure <em><a class="v7-ref" href="#annex-11C">11C</a></em> to capture exit interview response.</p>
 <p>HR should read all the exit interviews forms and share the findings with the Dealer Principal.</p>
 <h4 class="item-title">11.1.8 Clearance form completed</h4>
@@ -5206,14 +5195,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 </li><li>The NOC is not withheld once the handover is complete and dues are settled. It is issued within <span class="v7-key">3 working days</span> of clearance
 </li></ul>
 <h4 class="item-title">11.1.9 Full and final settlement done</h4>
-<ul class="list-clean">
-<li>Salary dues must be settled within <span class="v7-key">2 days</span> of last working day
-</li><li>Gratuity, where payable, is released with F&amp;F settlement
-</li><li>Provident Fund is claimed by the employee and HR can help with the paperwork
-</li><li>Earned incentive for tenure completed months is paid as part of full and final settlement
-</li><li>Any advance or dues are adjusted
-</li><li>The relieving and experience letter (annexure <em><a class="v7-ref" href="#annex-11D">11D</a></em>) are given as soon as the settlement is done
-</li></ul>
+<ul class="ix ix-settle"><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg></span><span class="ix-txt">Salary dues must be settled within <span class="v7-key">2 days</span> of last working day</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></svg></span><span class="ix-txt">Gratuity, where payable, is released with F&amp;F settlement</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg></span><span class="ix-txt">Provident Fund is claimed by the employee and HR can help with the paperwork</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><span class="ix-txt">Earned incentive for tenure completed months is paid as part of full and final settlement</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M3 7h18"/><path d="m6 7-3 7a3 3 0 0 0 6 0z"/><path d="m18 7-3 7a3 3 0 0 0 6 0z"/></svg></span><span class="ix-txt">Any advance or dues are adjusted</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><span class="ix-txt">The relieving and experience letter (annexure <em><a class="v7-ref" href="#annex-11D">11D</a></em>) are given as soon as the settlement is done</span></li></ul>
 <h3 class="sub-title subhead" id="ch11-2">11.2 Manpower Attrition</h3>
 <ul class="list-clean">
 <li>Employee exiting the dealership after <span class="v7-key">60 days</span> of employment, are considered for attrition monitoring
@@ -5269,7 +5251,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 <p>This chapter provides various components of the salary structure along with some benefits given over and above the fixed compensation.</p>
 <h3 class="sub-title subhead" id="ch4-1">4.1 Components of Salary</h3>
 <p>Total compensation has three components:</p>
-<div class="as-ig-done"><div class="as-legend" aria-label="Columns of the source table"><span>Part</span><span>What it includes</span></div><div class="as-pairs"><div class="as-pair"><h4>Fixed pay</h4><p>Basic salary, dearness allowance, house rent allowance and any other regular allowance</p></div><div class="as-pair"><h4>Variable pay</h4><p>Monthly or quarterly incentive as per policy, linked to performance</p></div><div class="as-pair"><h4>Statutory benefits</h4><p>Provident Fund, ESIC or medical insurance, gratuity, bonus</p></div></div></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Part</strong></th><th><strong>What it includes</strong></th></tr></thead><tbody><tr><td>Fixed pay</td><td>Basic salary, dearness allowance, house rent allowance and any other regular allowance</td></tr><tr><td>Variable pay</td><td>Monthly or quarterly incentive as per policy, linked to performance</td></tr><tr><td>Statutory benefits</td><td>Provident Fund, ESIC or medical insurance, gratuity, bonus</td></tr></tbody></table></div>
 <h4 class="item-title">Suggested Salary Structure</h4>
 <div class="table-wrap"><table><thead><tr><th colspan="5">SECTION 1 — EARNINGS COMPONENTS GUIDE</th></tr></thead><tbody><tr><td>Component</td><td>Full Form / Detail</td><td>Statutory Basis</td><td>Typical % of CTC</td><td>Notes</td></tr><tr><td>Basic Salary</td><td>Core fixed pay component</td><td>PF, Gratuity, Bonus base</td><td><span class="v7-key">40–45%</span></td><td>Must meet state minimum wages</td></tr><tr><td>HRA</td><td>House Rent Allowance</td><td><strong class="v7-lead">None</strong> — employer policy</td><td><span class="v7-key">20–22%</span></td><td><span class="v7-key">50%</span> Basic (metro), <span class="v7-key">40%</span> (non-metro)</td></tr><tr><td>Conveyance Allowance</td><td>Transport to/from workplace</td><td>None</td><td>~<span class="v7-key">4%</span></td><td><span class="v7-key">₹1,600</span>/month typical</td></tr><tr><td>Medical Allowance</td><td>Medical expense reimbursement</td><td>None</td><td>~<span class="v7-key">3%</span></td><td><span class="v7-key">₹1,250</span>/month typical</td></tr><tr><td>LTA</td><td>Leave Travel Allowance</td><td>None</td><td>~<span class="v7-key">4%</span></td><td><strong class="v7-lead">Block year</strong>: 2022-25, 2026-29</td></tr><tr><td>Other Allowance</td><td>Balancing / residual component</td><td>None</td><td>Balancing</td><td>Balance adjusted to reach CTC</td></tr><tr><td>Statutory Bonus</td><td>Bonus as per law</td><td>Payment of Bonus Act,1965<br>Code on Wages, 2019</td><td><span class="v7-key">8.33%</span>–<span class="v7-key">20%</span></td><td>As applicable</td></tr><tr><td colspan="5"><strong class="v7-lead">SECTION 2</strong> — DEDUCTIONS REFERENCE</td></tr><tr><td>Deduction</td><td>Rate</td><td>Governing Act</td><td>Employer Match</td><td>Notes</td></tr><tr><td>Provident Fund (PF)</td><td><span class="v7-key">12%</span> of Basic</td><td>EPF &amp; MP Act 1952</td><td><span class="v7-key">12%</span> of Basic</td><td><span class="v7-key">8.33%</span> EPS + <span class="v7-key">3.67%</span> EPF; voluntary above ceiling</td></tr><tr><td>ESI</td><td><span class="v7-key">0.75%</span> of Gross</td><td>ESI Act 1948</td><td><span class="v7-key">3.25%</span> of Gross</td><td>Medical cover for employee &amp; dependants</td></tr><tr><td>Professional Tax</td><td><span class="v7-key">₹175–200</span>/month</td><td>State PT Acts</td><td>Nil</td><td>Check state wise mandates</td></tr><tr><td>TDS (Income Tax)</td><td>As per income slab</td><td>Income Tax Act 1961</td><td>Nil</td><td>Based on employee investment declarations</td></tr><tr><td>Gratuity</td><td>Nil (employer-borne)</td><td>Gratuity Act 1972</td><td><span class="v7-key">4.81%</span> of Basic</td><td>Payable after <span class="v7-key">5 years</span> for regular employees, <span class="v7-key">1 year</span> for fixed term</td></tr></tbody></table></div>
 <p><em>*Please refer 4A for a sample salary slip</em></p>
@@ -5278,48 +5260,10 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 <h3 class="sub-title subhead" id="ch4-2">4.2 Perks</h3>
 <p>See annexure <em><a class="v7-ref" href="#annex-4B">4B</a></em> for the minimum facilities that should be in place at every outlet.</p>
 <p>Below perks are also offered in some cases:</p>
-<div class="as-perks-container reveal">
-  <div class="as-perks-header">
-    <div class="as-perks-badge">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><circle cx="18" cy="12" r="2"/></svg>
-      <span>Perks</span>
-    </div>
-  </div>
-  <div class="as-perks-grid">
-    <div class="as-perk-item">
-      <div class="as-perk-icon">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-      </div>
-      <div class="as-perk-text">
-        <strong>Mobile allowance</strong>
-      </div>
-    </div>
-    <div class="as-perk-item">
-      <div class="as-perk-icon">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-      </div>
-      <div class="as-perk-text">
-        <strong>Travel + food allowance</strong>
-      </div>
-    </div>
-    <div class="as-perk-item">
-      <div class="as-perk-icon">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <div class="as-perk-text">
-        <strong>Transport at night for women</strong>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="table-wrap"><table><thead><tr><th><strong>Perks</strong></th></tr></thead><tbody><tr><td>Mobile allowance</td></tr><tr><td>Travel + food allowance</td></tr><tr><td>Transport at night for women</td></tr></tbody></table></div>
 <h5 class="item-title v7-h5">Salary advance</h5>
 <p>Interest free salary advance can be given as per the following guidelines<strong>:</strong></p>
-<ul class="list-clean">
-<li>Up to one month’s net salary, for a genuine need
-</li><li>Applicable for confirmed employees only
-</li><li>Recovered from salary in three to six instalments, agreed in writing
-</li><li>Must be approved by the Dealer Principal
-</li></ul>
+<div class="ig-flow ig-adv" role="list"><div class="ig-tile" role="listitem"><span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.2"/></svg></span><p>Up to one month’s net salary, for a genuine need</p></div><div class="ig-tile" role="listitem"><span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11l2 2 4-4"/></svg></span><p>Applicable for confirmed employees only</p></div><div class="ig-tile" role="listitem"><span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><p>Recovered from salary in three to six instalments, agreed in writing</p></div><div class="ig-tile" role="listitem"><span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p>Must be approved by the Dealer Principal</p></div></div>
 <p><em>*Please refer to 4C. Advance Salary Request Form</em></p>
 <h3 class="sub-title subhead" id="ch4-3">4.3 Changes in Salary</h3>
 <p>Salary changes can be considered only in the following situations:</p>
@@ -5356,7 +5300,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 <div class="prose reveal">
 <h3 class="sub-title subhead" id="ch10" style="margin-top:0">4.1 Discipline and Conduct</h3>
 <div class="pull">"Talent might make you good but it’s your attitude and work ethic that will make you great."</div>
-<div class="meta-row reveal" data-solo="1" style="margin-top:14px; padding-top:16px;"><div class="meta-item"><span class="eyebrow"><svg class="as-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Purpose</span></span>
+<div data-sales="" class="meta-row reveal" data-solo="1" style="margin-top:14px; padding-top:16px;"><div class="meta-item"><span class="eyebrow">Purpose:</span>
 <ul class="list-clean" style="margin-top:4px;">
 <li>Maintain a professional, respectful and safe working environment
 </li><li>To ensure that disciplinary action is consistent, fair and documented
@@ -5568,13 +5512,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 <p>This is governed by the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013.</p>
 <h4 class="item-title">What counts as sexual harassment</h4>
 <p>Any unwelcome behaviour of a sexual nature. This includes:</p>
-<ul class="list-clean">
-<li>Physical contact or advances
-</li><li>Asking for or demanding sexual favours
-</li><li>Sexually coloured remarks, jokes or comments about a person's body
-</li><li>Showing pornography
-</li><li>Any other unwelcome physical, verbal or non-verbal conduct of a sexual nature, including messages, photographs and social media
-</li></ul>
+<ul class="ix ix-ban"><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg></span><span class="ix-txt">Physical contact or advances</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg></span><span class="ix-txt">Asking for or demanding sexual favours</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg></span><span class="ix-txt">Sexually coloured remarks, jokes or comments about a person's body</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg></span><span class="ix-txt">Showing pornography</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="m8 13 2.5-3 2 2 1.5-1.5L16 13"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg></span><span class="ix-txt">Any other unwelcome physical, verbal or non-verbal conduct of a sexual nature, including messages, photographs and social media</span></li></ul>
 <p>The workplace includes the workshop, the service reception, the parts store, the parking area, a customer's home during a pick-up, drop or doorstep service visit, a road test, an event, an outing and a work trip. It also covers work-related messages and calls outside office hours.</p>
 <h4 class="item-title">The internal committee</h4>
 <p>Every dealership with ten or more employees must have an Internal Committee also called as IC. This is a legal requirement, not a recommendation.</p>
@@ -5589,14 +5527,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 </li><li>No action of any kind may be taken against the woman for having complained. Any pressure or unfair treatment after a complaint is major misconduct.
 </li></ul>
 <h4 class="item-title">What the dealership must do</h4>
-<ul class="list-clean">
-<li>Display the names and contact details of the IC members where everybody can see them
-</li><li>Explain POSH to every new joiner during induction, including men
-</li><li>Run an awareness session at least once a year through certified POSH trainer
-</li><li>Train the IC members through certified POSH trainer
-</li><li>File the annual return with the District Officer
-</li><li>Include a POSH section in every appointment letter and the conduct code
-</li></ul>
+<ul class="ix ix-duty"><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ix-txt">Display the names and contact details of the IC members where everybody can see them</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ix-txt">Explain POSH to every new joiner during induction, including men</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ix-txt">Run an awareness session at least once a year through certified POSH trainer</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ix-txt">Train the IC members through certified POSH trainer</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ix-txt">File the annual return with the District Officer</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ix-txt">Include a POSH section in every appointment letter and the conduct code</span></li></ul>
 <p>A knowingly false complaint made to harm somebody is also a disciplinary matter.</p>
 <h3 class="sub-title subhead" id="ch10-5">10.5 Grievance Handling</h3>
 <p>A grievance is any work-related problem, concern, or complaint that's bothering an employee’s and affecting their job, dignity, or workplace experience. The steps taken to resolve the grievance is also beneficial to ensure a healthy workplace environment.</p>
@@ -5623,7 +5554,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 <p><em>This chapter describes a recommended process. Employment law differs by state and the dealer partner is the employer. Each dealer partner should have its standing orders and letters checked by its own legal adviser before using them.</em></p>
 <h3 class="sub-title subhead" id="ch12" style="margin-top:0">4.2 Organisation Policies</h3>
 <div class="pull">"Always treat your employees exactly as you want them to treat your best customers."</div>
-<div class="meta-row reveal" data-solo="1" style="margin-top:14px; padding-top:16px;"><div class="meta-item"><span class="eyebrow"><svg class="as-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Purpose</span></span>
+<div data-sales="" class="meta-row reveal" data-solo="1" style="margin-top:14px; padding-top:16px;"><div class="meta-item"><span class="eyebrow">Purpose:</span>
 <ul class="list-clean" style="margin-top:4px;">
 <li>Establish clear, standardised policies that govern the day-to-day working
 </li><li>Ensure statutory compliance and provide a fair framework to protects employer and employee
@@ -5750,23 +5681,9 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 <div class="table-wrap"><table><thead><tr><th><strong>Category</strong></th><th><strong>Mode</strong></th><th><strong>Stay</strong></th><th><strong>Daily recommended allowance</strong></th></tr></thead><tbody><tr><td>Junior</td><td>Bus, or train in sleeper or 3AC</td><td>Budget hotel</td><td>₹ xxx a day</td></tr><tr><td>Middle</td><td>Train in 3AC or 2AC</td><td>Budget hotel</td><td>₹ xxx a day</td></tr><tr><td>Senior</td><td>Train in 2AC, or air where the distance and time justify it</td><td>Business hotel</td><td>₹ xxx a day</td></tr></tbody></table></div>
 <p><em>Daily allowance covers food and small expenses. If the dealership or JSW Motors is providing meals, the allowance is reduced accordingly. Amounts are recommendations only and to be confirmed based on local requirements.</em></p>
 <h4 class="item-title">How to claim</h4>
-<ul class="list-clean">
-<li>Get written approval before travelling. An email or a signed travel form is enough.
-</li><li>Take a travel advance if needed. Ask HR at least two days before.
-</li><li>Keep the tickets and bills. A claim without a bill is settled only at the Business Head’s discretion.
-</li><li>Submit the claim within <span class="v7-key">7 days</span> of coming back. Claims submitted after <span class="v7-key">30 days</span> are not accepted.
-</li><li>The manager checks and approves and accounts settles it within <span class="v7-key">15 days</span>.
-</li><li>Adjust any advance taken against the claim.
-</li></ul>
+<ul class="ix ix-steps"><li><span class="ix-node"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span></span><span class="ix-txt">Get written approval before travelling. An email or a signed travel form is enough.</span></li><li><span class="ix-node"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span></span><span class="ix-txt">Take a travel advance if needed. Ask HR at least two days before.</span></li><li><span class="ix-node"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6"/><path d="M16 12H8"/><path d="M13 16H8"/></svg></span></span><span class="ix-txt">Keep the tickets and bills. A claim without a bill is settled only at the Business Head’s discretion.</span></li><li><span class="ix-node"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span></span><span class="ix-txt">Submit the claim within <span class="v7-key">7 days</span> of coming back. Claims submitted after <span class="v7-key">30 days</span> are not accepted.</span></li><li><span class="ix-node"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span></span><span class="ix-txt">The manager checks and approves and accounts settles it within <span class="v7-key">15 days</span>.</span></li><li><span class="ix-node"><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span></span><span class="ix-txt">Adjust any advance taken against the claim.</span></li></ul>
 <h4 class="item-title">Simple rules on travel</h4>
-<ul class="list-clean">
-<li>Travel by the cheapest sensible option.
-</li><li>Two people travelling to the same place should travel together and share a room where it is appropriate.
-</li><li>Claim only what was actually spent. A false claim is major misconduct under <em>Chapter 10</em>, however small the amount.
-</li><li>Personal travel added to a business trip is at the employee’s own cost.
-</li><li>Anybody driving on dealership work must hold a valid licence. Traffic fines from careless driving are the employee’s own liability.
-</li><li>Settle claims quickly.
-</li></ul>
+<ul class="ix ix-rules"><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l8.59-8.59a1 1 0 0 0 0-1.41Z"/><path d="M7 7h.01"/></svg></span><span class="ix-txt">Travel by the cheapest sensible option.</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="ix-txt">Two people travelling to the same place should travel together and share a room where it is appropriate.</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6"/><path d="M16 12H8"/><path d="M13 16H8"/></svg></span><span class="ix-txt">Claim only what was actually spent. A false claim is major misconduct under <em>Chapter 10</em>, however small the amount.</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/><path d="M4 12h16"/><path d="M9 20v1"/><path d="M15 20v1"/></svg></span><span class="ix-txt">Personal travel added to a business trip is at the employee’s own cost.</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19 17h2v-4l-2.5-5h-13L3 13v4h2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/><path d="M3 13h18"/></svg></span><span class="ix-txt">Anybody driving on dealership work must hold a valid licence. Traffic fines from careless driving are the employee’s own liability.</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span class="ix-txt">Settle claims quickly.</span></li></ul>
 <h3 class="sub-title subhead" id="ch12-4">12.4 Uniform Policy</h3>
 <p class="v7-runin"><strong>Purpose:</strong></p>
 <ul class="list-clean">
@@ -5783,13 +5700,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
 </li><li>Well-groomed hair styles that project a professional image and reflect well on the dealership as brand ambassadors
 </li></ul>
 <p class="v7-runin"><strong>Issuance and maintenance</strong></p>
-<ul class="list-clean">
-<li>New employees receive 2 sets of complimentary, designated uniform on joining
-</li><li>Existing employees receive 1 set of complimentary, designated uniform in each year of active service
-</li><li>Additional uniform can be purchased through the internal store or ordering system
-</li><li>Uniform maintenance is the responsibility of each employee
-</li><li>Damaged or worn-out uniforms must be replaced by the employee promptly
-</li></ul>
+<ul class="ix ix-uniform"><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><span class="ix-txt">New employees receive 2 sets of complimentary, designated uniform on joining</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><span class="ix-txt">Existing employees receive 1 set of complimentary, designated uniform in each year of active service</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><span class="ix-txt">Additional uniform can be purchased through the internal store or ordering system</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><span class="ix-txt">Uniform maintenance is the responsibility of each employee</span></li><li><span class="ix-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg></span><span class="ix-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><span class="ix-txt">Damaged or worn-out uniforms must be replaced by the employee promptly</span></li></ul>
 <p class="v7-runin"><strong>Enforcement</strong></p>
 <ul class="list-clean">
 <li>This policy is enforced by reporting managers and supervisors
@@ -6215,7 +6126,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
       <section class="chap" id="ch8">
 <div class="prose reveal">
 <div class="pull">" New challenges and opportunities are the two pillars to people growth."</div>
-<div class="meta-row reveal" data-solo="1" style="margin-top:14px; padding-top:16px;"><div class="meta-item"><span class="eyebrow"><svg class="as-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Purpose</span></span>
+<div data-sales="" class="meta-row reveal" data-solo="1" style="margin-top:14px; padding-top:16px;"><div class="meta-item"><span class="eyebrow">Purpose:</span>
 <ul class="list-clean" style="margin-top:4px;">
 <li>Provide employees a visible career path within the dealership
 </li><li>Retain strong performers by investing in their growth
@@ -6286,7 +6197,7 @@ tr[style*="--lv"] td:first-child{border-left:5px solid rgba(21,21,21,calc(var(--
       <section class="chap" id="ch9">
 <div class="prose reveal">
 <div class="pull">"People work for money, but go the extra mile for recognition, praise and rewards."</div>
-<div class="meta-row reveal" data-solo="1" style="margin-top:14px; padding-top:16px;"><div class="meta-item"><span class="eyebrow"><svg class="as-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Purpose</span></span>
+<div data-sales="" class="meta-row reveal" data-solo="1" style="margin-top:14px; padding-top:16px;"><div class="meta-item"><span class="eyebrow">Purpose:</span>
 <ul class="list-clean" style="margin-top:4px;">
 <li>Create a workplace where employees feel valued, motivated and connected
 </li><li>Employee engagement through consistent and meaningful reward programs
