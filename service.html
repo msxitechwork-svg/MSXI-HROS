@@ -9327,6 +9327,7 @@ h3.sub-title:not(.xp-pre) .xp-ul{transform:scaleX(1)}
 .xp-pane{animation:xpPane .5s var(--xp-ease) both}
 .xp-pane[hidden]{display:none}
 @keyframes xpPane{from{opacity:0;transform:translateY(10px)}}
+.xp-hpager{margin-top:36px}.xp-hpager .jx-pager-prev:only-child{grid-column:1}
 @media (max-width:560px){.xp-htabs{width:100%}.xp-htabs button{flex:1;justify-content:center;padding:10px 10px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.xp-pane{animation:none}}
 
@@ -9637,6 +9638,21 @@ if(home&&!home.querySelector('.xp-band')){
   setTab(first);addEventListener('resize',function(){var b=tabs.querySelector('[aria-selected=true]');if(b)setTab(b.dataset.t)});
   addEventListener('hashchange',function(){if(!location.hash||location.hash==='#'){var b=tabs.querySelector('[aria-selected=true]');requestAnimationFrame(function(){if(b)setTab(b.dataset.t)})}});
   if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){var b=tabs.querySelector('[aria-selected=true]');if(b)setTab(b.dataset.t)});
+
+  /* ---- home pager: Previous / Next between the three home sections ---- */
+  (function(){
+    var NX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',PV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+    var blurb={ov:'Why HROS and how it works',lp:'Chapter-wise employee journey',ch:'All chapters and annexures'};
+    var pane={ov:pOv,lp:pLp,ch:pCh};
+    var btn=function(kind,t){var b=D.createElement('button');b.type='button';b.className='jx-pager-btn jx-pager-'+kind;b.dataset.go=t[0];
+      b.innerHTML=(kind==='prev'?PV:'')+'<div><span class="jx-pager-k">'+(kind==='next'?'Next':'Previous')+'</span><span class="jx-pager-t"><b>'+t[1]+'</b>'+blurb[t[0]]+'</span></div>'+(kind==='next'?NX:'');return b};
+    TAB.forEach(function(t,i){var nav=D.createElement('nav');nav.className='jx-pager xp-hpager';nav.setAttribute('aria-label','Home sections');
+      if(i>0)nav.appendChild(btn('prev',TAB[i-1]));
+      if(i<TAB.length-1)nav.appendChild(btn('next',TAB[i+1]));
+      nav.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setTab(b.dataset.go);
+        var y=tabs.getBoundingClientRect().top+(window.pageYOffset||H.scrollTop)-90;window.scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+      pane[t[0]].appendChild(nav)});
+  })();
 
   /* ---- pathway engine (same mechanics as the SOP pathway) ---- */
   (function(pp){
