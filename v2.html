@@ -8569,151 +8569,7 @@ table.annex-xl[data-cols="2"] td,table.annex-xl[data-cols="3"] td{overflow-wrap:
 
       window.downloadActiveAnnex = function() {
         var doc = window.ANNEX_DOCS[window.activeAnnexKey] || window.ANNEX_DOCS['2A'];
-        var htmlDoc = '<html><head><meta charset="utf-8"><title>' + doc.code + ' ' + doc.title + '</title><style>table{border-collapse:collapse}td{padding:4px 6px;font:11pt Calibri,Arial,sans-serif;vertical-align:top}</style></head><body>' + doc.content + '
-<!-- ============ CH6 INFOGRAPHIC FULLSCREEN VIEWER MODAL ============ -->
-<div id="igLdmModal" role="dialog" aria-modal="true" aria-labelledby="igLdmModalTitle" hidden>
-  <div class="ig-modal-dialog" id="igLdmModalDialog">
-    <div class="ig-modal-head">
-      <div class="ig-modal-meta">
-        <span class="ig-modal-count" id="igLdmModalCount">1 / 5</span>
-        <h3 class="ig-modal-title" id="igLdmModalTitle">Infographic</h3>
-      </div>
-      <div class="ig-modal-actions">
-        <button type="button" class="ig-modal-btn" id="igLdmPrevBtn" aria-label="Previous infographic">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          <span>Prev</span>
-        </button>
-        <button type="button" class="ig-modal-btn" id="igLdmNextBtn" aria-label="Next infographic">
-          <span>Next</span>
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-        <button type="button" class="ig-modal-btn" id="igLdmNativeFsBtn" aria-label="Toggle browser fullscreen">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-          <span id="igLdmNativeFsLabel">Fullscreen</span>
-        </button>
-        <button type="button" class="ig-modal-btn is-close" id="igLdmCloseBtn" aria-label="Close viewer">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          <span>Close</span>
-        </button>
-      </div>
-    </div>
-    <div class="ig-modal-body">
-      <div class="ig-modal-stage" id="igLdmModalStage"></div>
-      <ul class="ig-modal-key" id="igLdmModalKey" hidden></ul>
-      <p class="ig-modal-gloss" id="igLdmModalGloss"></p>
-    </div>
-  </div>
-</div>
-<script id="ig-ldm-fullscreen-js">
-(function(){
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.ig-ldm .ig-ldm-card'));
-  var modal = document.getElementById('igLdmModal');
-  var dialog = document.getElementById('igLdmModalDialog');
-  var stage = document.getElementById('igLdmModalStage');
-  var keyEl = document.getElementById('igLdmModalKey');
-  var titleEl = document.getElementById('igLdmModalTitle');
-  var glossEl = document.getElementById('igLdmModalGloss');
-  var countEl = document.getElementById('igLdmModalCount');
-  var prevBtn = document.getElementById('igLdmPrevBtn');
-  var nextBtn = document.getElementById('igLdmNextBtn');
-  var fsBtn = document.getElementById('igLdmNativeFsBtn');
-  var fsLabel = document.getElementById('igLdmNativeFsLabel');
-  var closeBtn = document.getElementById('igLdmCloseBtn');
-  if(!cards.length || !modal) return;
-
-  var activeIdx = 0;
-
-  function renderCard(idx){
-    activeIdx = (idx + cards.length) % cards.length;
-    var card = cards[activeIdx];
-    var svg = card.querySelector('.ig-ldm-art svg');
-    var title = card.querySelector('.ig-ldm-title');
-    var gloss = card.querySelector('.ig-ldm-gloss');
-    var key = card.querySelector('.ig-ldm-key');
-
-    countEl.textContent = (activeIdx + 1) + ' / ' + cards.length;
-    titleEl.textContent = title ? title.textContent : 'Infographic';
-    glossEl.textContent = gloss ? gloss.textContent : '';
-
-    stage.innerHTML = '';
-    if(svg){
-      stage.appendChild(svg.cloneNode(true));
-    }
-    if(key){
-      keyEl.innerHTML = key.innerHTML;
-      keyEl.hidden = false;
-    } else {
-      keyEl.innerHTML = '';
-      keyEl.hidden = true;
-    }
-  }
-
-  function openModal(idx){
-    renderCard(idx);
-    modal.hidden = false;
-    modal.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    if(closeBtn) closeBtn.focus();
-  }
-
-  function closeModal(){
-    if(document.fullscreenElement || document.webkitFullscreenElement){
-      try {
-        if(document.exitFullscreen) document.exitFullscreen().catch(function(){});
-        else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
-      } catch(e){}
-    }
-    modal.classList.remove('is-open');
-    modal.hidden = true;
-    document.body.style.overflow = '';
-  }
-
-  cards.forEach(function(card, idx){
-    if(card.querySelector('.ig-ldm-fs-btn')) return;
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'ig-ldm-fs-btn';
-    btn.setAttribute('aria-label', 'Enlarge infographic to full screen');
-    btn.title = 'Full screen';
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Full screen</span>';
-    btn.addEventListener('click', function(e){
-      e.stopPropagation();
-      openModal(idx);
-    });
-    card.appendChild(btn);
-  });
-
-  if(prevBtn) prevBtn.addEventListener('click', function(){ renderCard(activeIdx - 1); });
-  if(nextBtn) nextBtn.addEventListener('click', function(){ renderCard(activeIdx + 1); });
-  if(closeBtn) closeBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
-
-  if(fsBtn){
-    fsBtn.addEventListener('click', function(){
-      if(!document.fullscreenElement && !document.webkitFullscreenElement){
-        if(dialog.requestFullscreen) dialog.requestFullscreen().catch(function(){});
-        else if(dialog.webkitRequestFullscreen) dialog.webkitRequestFullscreen();
-      } else {
-        if(document.exitFullscreen) document.exitFullscreen().catch(function(){});
-        else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
-      }
-    });
-  }
-
-  document.addEventListener('fullscreenchange', function(){
-    var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    if(fsLabel) fsLabel.textContent = isFs ? 'Exit Fullscreen' : 'Fullscreen';
-  });
-
-  document.addEventListener('keydown', function(e){
-    if(!modal.classList.contains('is-open')) return;
-    if(e.key === 'Escape') closeModal();
-    else if(e.key === 'ArrowLeft') renderCard(activeIdx - 1);
-    else if(e.key === 'ArrowRight') renderCard(activeIdx + 1);
-  });
-})();
-</script>
-</body></html>';
+        var htmlDoc = '<html><head><meta charset="utf-8"><title>' + doc.code + ' ' + doc.title + '</title><style>table{border-collapse:collapse}td{padding:4px 6px;font:11pt Calibri,Arial,sans-serif;vertical-align:top}</style></head><body>' + doc.content + '</body></html>';
         var blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword;charset=utf-8' });
         var url = URL.createObjectURL(blob);
         var link = document.createElement('a');
@@ -9008,5 +8864,148 @@ table.annex-xl[data-cols="2"] td,table.annex-xl[data-cols="3"] td{overflow-wrap:
   refresh();
 })();
 </script><!--/frz-->
+<!-- ============ CH6 INFOGRAPHIC FULLSCREEN VIEWER MODAL ============ -->
+<div id="igLdmModal" role="dialog" aria-modal="true" aria-labelledby="igLdmModalTitle" hidden>
+  <div class="ig-modal-dialog" id="igLdmModalDialog">
+    <div class="ig-modal-head">
+      <div class="ig-modal-meta">
+        <span class="ig-modal-count" id="igLdmModalCount">1 / 5</span>
+        <h3 class="ig-modal-title" id="igLdmModalTitle">Infographic</h3>
+      </div>
+      <div class="ig-modal-actions">
+        <button type="button" class="ig-modal-btn" id="igLdmPrevBtn" aria-label="Previous infographic">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Prev</span>
+        </button>
+        <button type="button" class="ig-modal-btn" id="igLdmNextBtn" aria-label="Next infographic">
+          <span>Next</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button type="button" class="ig-modal-btn" id="igLdmNativeFsBtn" aria-label="Toggle browser fullscreen">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          <span id="igLdmNativeFsLabel">Fullscreen</span>
+        </button>
+        <button type="button" class="ig-modal-btn is-close" id="igLdmCloseBtn" aria-label="Close viewer">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+    <div class="ig-modal-body">
+      <div class="ig-modal-stage" id="igLdmModalStage"></div>
+      <ul class="ig-modal-key" id="igLdmModalKey" hidden></ul>
+      <p class="ig-modal-gloss" id="igLdmModalGloss"></p>
+    </div>
+  </div>
+</div>
+<script id="ig-ldm-fullscreen-js">
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.ig-ldm .ig-ldm-card'));
+  var modal = document.getElementById('igLdmModal');
+  var dialog = document.getElementById('igLdmModalDialog');
+  var stage = document.getElementById('igLdmModalStage');
+  var keyEl = document.getElementById('igLdmModalKey');
+  var titleEl = document.getElementById('igLdmModalTitle');
+  var glossEl = document.getElementById('igLdmModalGloss');
+  var countEl = document.getElementById('igLdmModalCount');
+  var prevBtn = document.getElementById('igLdmPrevBtn');
+  var nextBtn = document.getElementById('igLdmNextBtn');
+  var fsBtn = document.getElementById('igLdmNativeFsBtn');
+  var fsLabel = document.getElementById('igLdmNativeFsLabel');
+  var closeBtn = document.getElementById('igLdmCloseBtn');
+  if(!cards.length || !modal) return;
+
+  var activeIdx = 0;
+
+  function renderCard(idx){
+    activeIdx = (idx + cards.length) % cards.length;
+    var card = cards[activeIdx];
+    var svg = card.querySelector('.ig-ldm-art svg');
+    var title = card.querySelector('.ig-ldm-title');
+    var gloss = card.querySelector('.ig-ldm-gloss');
+    var key = card.querySelector('.ig-ldm-key');
+
+    countEl.textContent = (activeIdx + 1) + ' / ' + cards.length;
+    titleEl.textContent = title ? title.textContent : 'Infographic';
+    glossEl.textContent = gloss ? gloss.textContent : '';
+
+    stage.innerHTML = '';
+    if(svg){
+      stage.appendChild(svg.cloneNode(true));
+    }
+    if(key){
+      keyEl.innerHTML = key.innerHTML;
+      keyEl.hidden = false;
+    } else {
+      keyEl.innerHTML = '';
+      keyEl.hidden = true;
+    }
+  }
+
+  function openModal(idx){
+    renderCard(idx);
+    modal.hidden = false;
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    if(closeBtn) closeBtn.focus();
+  }
+
+  function closeModal(){
+    if(document.fullscreenElement || document.webkitFullscreenElement){
+      try {
+        if(document.exitFullscreen) document.exitFullscreen().catch(function(){});
+        else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } catch(e){}
+    }
+    modal.classList.remove('is-open');
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach(function(card, idx){
+    if(card.querySelector('.ig-ldm-fs-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ig-ldm-fs-btn';
+    btn.setAttribute('aria-label', 'Enlarge infographic to full screen');
+    btn.title = 'Full screen';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Full screen</span>';
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      openModal(idx);
+    });
+    card.appendChild(btn);
+  });
+
+  if(prevBtn) prevBtn.addEventListener('click', function(){ renderCard(activeIdx - 1); });
+  if(nextBtn) nextBtn.addEventListener('click', function(){ renderCard(activeIdx + 1); });
+  if(closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+
+  if(fsBtn){
+    fsBtn.addEventListener('click', function(){
+      if(!document.fullscreenElement && !document.webkitFullscreenElement){
+        if(dialog.requestFullscreen) dialog.requestFullscreen().catch(function(){});
+        else if(dialog.webkitRequestFullscreen) dialog.webkitRequestFullscreen();
+      } else {
+        if(document.exitFullscreen) document.exitFullscreen().catch(function(){});
+        else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    });
+  }
+
+  document.addEventListener('fullscreenchange', function(){
+    var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    if(fsLabel) fsLabel.textContent = isFs ? 'Exit Fullscreen' : 'Fullscreen';
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(!modal.classList.contains('is-open')) return;
+    if(e.key === 'Escape') closeModal();
+    else if(e.key === 'ArrowLeft') renderCard(activeIdx - 1);
+    else if(e.key === 'ArrowRight') renderCard(activeIdx + 1);
+  });
+})();
+</script>
 </body>
 </html>
