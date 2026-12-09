@@ -9007,5 +9007,59 @@ table.annex-xl[data-cols="2"] td,table.annex-xl[data-cols="3"] td{overflow-wrap:
   });
 })();
 </script>
+<!--tmsfs--><style id="tms-fs-css">
+figure.tms-fs-ready{position:relative}
+figure.tms-fs-ready>.fx-banner-pill{cursor:zoom-in;transition:transform .15s ease,box-shadow .15s ease}
+figure.tms-fs-ready>.fx-banner-pill:hover{transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(0,0,0,.45)}
+figure.tms-fs-ready>.fx-banner-pill:focus-visible{outline:2px solid #111113;outline-offset:3px}
+.tms-fs-open{position:absolute;top:0;right:0;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:8px;border:1px solid #dcdcd8;background:rgba(255,255,255,.92);color:#111113;font:600 11.5px/1 inherit;font-family:inherit;cursor:pointer}
+.tms-fs-open:hover{background:#111113;color:#fff;border-color:#111113}
+.tms-fs-close{display:none}
+figure.tms-fs{position:fixed!important;inset:0!important;z-index:10060!important;margin:0!important;max-width:none!important;width:auto!important;height:auto!important;background:#fff!important;overflow:auto!important;padding:28px 24px 48px!important;box-sizing:border-box;transform:none!important}
+figure.tms-fs>.fx-banner-pill{cursor:default;margin-left:auto;margin-right:auto}
+figure.tms-fs>.fx-banner-pill:hover{transform:none;box-shadow:none}
+figure.tms-fs>ol{max-width:1100px;margin-left:auto!important;margin-right:auto!important}
+figure.tms-fs .tms-fs-open{display:none}
+figure.tms-fs .tms-fs-close{display:inline-flex;align-items:center;gap:6px;position:fixed;top:14px;right:16px;z-index:10061;padding:8px 12px;border-radius:10px;border:1px solid #111113;background:#111113;color:#fff;font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer}
+html.tms-fs-lock,body.tms-fs-lock{overflow:hidden!important}
+@media(max-width:620px){.tms-fs-open span{display:none}figure.tms-fs{padding:60px 12px 32px!important}}
+</style>
+<script id="tms-fs-js">
+(function(){
+  var cap = Array.prototype.filter.call(document.querySelectorAll('figure .fx-banner-pill'), function(c){
+    return /Training Process Flow in TMS/i.test(c.textContent); })[0];
+  if(!cap) return;
+  var fig = cap.parentNode, ico = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+  fig.classList.add('tms-fs-ready');
+  cap.setAttribute('role','button'); cap.setAttribute('tabindex','0');
+  cap.setAttribute('title','Click for full screen view');
+  var openBtn = document.createElement('button');
+  openBtn.type='button'; openBtn.className='tms-fs-open'; openBtn.setAttribute('aria-label','View Training Process Flow full screen');
+  openBtn.innerHTML = ico + '<span>Full screen</span>';
+  var closeBtn = document.createElement('button');
+  closeBtn.type='button'; closeBtn.className='tms-fs-close'; closeBtn.setAttribute('aria-label','Close full screen view');
+  closeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Close</span>';
+  fig.appendChild(openBtn); fig.appendChild(closeBtn);
+  function isOpen(){ return fig.classList.contains('tms-fs'); }
+  function open(){
+    if(isOpen()) return;
+    fig.classList.add('tms-fs');
+    document.documentElement.classList.add('tms-fs-lock'); document.body.classList.add('tms-fs-lock');
+    fig.scrollTop = 0; closeBtn.focus();
+  }
+  function close(){
+    if(!isOpen()) return;
+    fig.classList.remove('tms-fs');
+    document.documentElement.classList.remove('tms-fs-lock'); document.body.classList.remove('tms-fs-lock');
+    cap.focus({preventScroll:true});
+  }
+  cap.addEventListener('click', open);
+  cap.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  openBtn.addEventListener('click', function(e){ e.stopPropagation(); open(); });
+  closeBtn.addEventListener('click', function(e){ e.stopPropagation(); close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && isOpen()) close(); });
+  addEventListener('hashchange', close);
+})();
+</script><!--/tmsfs-->
 </body>
 </html>
